@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarifs - MailZen</title>
+    <meta name="description" content="Découvrez nos tarifs transparents et choisissez le plan MailZen qui correspond à vos besoins.">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='grad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' style='stop-color:%2306b6d4;stop-opacity:1' /%3E%3Cstop offset='100%25' style='stop-color:%233b82f6;stop-opacity:1' /%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='20' fill='url(%23grad)'/%3E%3Cpath d='M25 30h50c2.8 0 5 2.2 5 5v5c0 2.8-2.2 5-5 5H25c-2.8 0-5-2.2-5-5v-5c0-2.8 2.2-5 5-5z' fill='white' opacity='0.9'/%3E%3Cpath d='M25 50h35c2.8 0 5 2.2 5 5v5c0 2.8-2.2 5-5 5H25c-2.8 0-5-2.2-5-5v-5c0-2.8 2.2-5 5-5z' fill='white' opacity='0.7'/%3E%3Cpath d='M25 70h25c2.8 0 5 2.2 5 5v5c0 2.8-2.2 5-5 5H25c-2.8 0-5-2.2-5-5v-5c0-2.8 2.2-5 5-5z' fill='white' opacity='0.5'/%3E%3C/svg%3E">
+    
+    <!-- TailwindCSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'dark-blue': '#0f172a',
+                        'deep-purple': '#1e1b4b',
+                        'accent-cyan': '#06b6d4',
+                        'accent-blue': '#3b82f6',
+                        'accent-purple': '#a855f7'
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        .text-gradient {
+            background: linear-gradient(135deg, #06b6d4, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Trait dégradé en haut de la page */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #06b6d4, #3b82f6, #a855f7);
+            z-index: 9999;
+        }
+        
+        .glow-effect {
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.3);
+        }
+        
+        .glow-effect:hover {
+            box-shadow: 0 0 30px rgba(6, 182, 212, 0.5);
+        }
+        
+        .pricing-card {
+            transition: all 0.3s ease;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-8px);
+        }
+    </style>
+</head>
+<body class="bg-dark-blue text-white font-sans">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-dark-blue/90 backdrop-blur-md border-b border-white/10 z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="index.html" class="flex items-center space-x-2">
+                    <div class="w-8 h-8 bg-gradient-to-r from-accent-cyan to-accent-blue rounded-lg flex items-center justify-center">
+                        <i data-lucide="mail" class="w-5 h-5 text-white"></i>
+                    </div>
+                    <span class="text-xl font-bold">MailZen</span>
+                </a>
+                
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-300 hover:text-accent-cyan transition-colors">Accueil</a>
+                    <a href="comment-ca-marche.html" class="text-gray-300 hover:text-accent-cyan transition-colors">Comment ça marche</a>
+                    <a href="#" class="text-accent-cyan font-medium">Tarifs</a>
+                    <button onclick="openContactModal()" class="bg-gradient-to-r from-accent-cyan to-accent-blue px-6 py-2 rounded-lg font-medium hover:shadow-lg transition-all">
+                        Essayer gratuitement
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-br from-accent-cyan/20 via-transparent to-accent-blue/20"></div>
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <div class="hero-content opacity-0">
+                <h1 class="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-accent-cyan to-accent-blue bg-clip-text text-transparent">
+                    Tarifs transparents
+                </h1>
+                <p class="text-xl md:text-2xl text-gray-300 mb-8 max-w-3xl mx-auto">
+                    Choisissez le plan qui correspond à vos besoins. <span class="text-accent-cyan font-semibold">Tous nos plans incluent un essai gratuit de 14 jours.</span>
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button onclick="scrollToPlans()" class="bg-gradient-to-r from-accent-cyan to-accent-blue px-8 py-4 rounded-lg font-semibold text-lg hover:shadow-xl transition-all">
+                        Voir les plans
+                    </button>
+                    <button onclick="openContactModal()" class="border border-white/20 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white/10 transition-all">
+                        Démo personnalisée
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Plans -->
+    <section id="plans" class="py-20 bg-gradient-to-br from-dark-blue via-deep-purple to-dark-blue relative overflow-hidden">
+        <!-- Background decorative elements -->
+        <div class="absolute inset-0 opacity-10">
+            <div class="absolute top-20 left-20 w-32 h-32 border border-accent-cyan rounded-full animate-pulse"></div>
+            <div class="absolute bottom-20 right-20 w-24 h-24 border border-accent-purple rounded-full animate-pulse" style="animation-delay: -2s;"></div>
+            <div class="absolute top-1/2 left-1/4 w-16 h-16 border border-accent-cyan rounded-full animate-pulse" style="animation-delay: -1s;"></div>
+        </div>
+        
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="grid md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                <!-- Plan Starter -->
+                <div class="pricing-card opacity-0 bg-white/5 backdrop-blur-sm rounded-3xl p-8 border border-white/10 hover:border-accent-cyan/50 transition-all duration-300">
+                    <div class="text-center mb-8">
+                        <div class="w-16 h-16 bg-accent-cyan/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="mail" class="w-8 h-8 text-accent-cyan"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2">Starter</h3>
+                        <p class="text-gray-400">Parfait pour débuter</p>
+                    </div>
+                    
+                    <div class="text-center mb-8">
+                        <div class="text-5xl font-bold text-gradient mb-2">19€</div>
+                        <div class="text-gray-400">par mois</div>
+                    </div>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check" class="w-5 h-5 text-green-400"></i>
+                            <span class="text-gray-300">Jusqu'à 1 000 emails/mois</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check" class="w-5 h-5 text-green-400"></i>
+                            <span class="text-gray-300">Tri automatique basique</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check" class="w-5 h-5 text-green-400"></i>
+                            <span class="text-gray-300">Réponses suggérées</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check" class="w-5 h-5 text-green-400"></i>
+                            <span class="text-gray-300">Support par email</span>
+                        </li>
+                    </ul>
+                    
+                    <button onclick="openContactModal()" class="w-full bg-gradient-to-r from-accent-cyan to-accent-purple text-white py-3 rounded-xl font-semibold hover:scale-105 transition-transform">
+                        Commencer l'essai gratuit
+                    </button>
+                </div>
+                
+                <!-- Plan Pro (Populaire) -->
+                <div class="pricing-card opacity-0 bg-white/5 backdrop-blur-sm rounded-3xl p-8 border-2 border-accent-purple relative transition-all duration-300">
+                    <div class="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                        <div class="bg-gradient-to-r from-accent-cyan to-accent-purple text-white px-6 py-2 rounded-full text-sm font-bold">
+                            Le plus populaire
+                        </div>
+                    </div>
+                    
+                    <div class="text-center mb-8">
+                        <div class="w-16 h-16 bg-accent-purple/20 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="zap" class="w-8 h-8 text-accent-purple"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2">Pro</h3>
+                        <p class="text-gray-400">Pour les professionnels</p>
+                    </div>
+                    
+                    <div class="text-center mb-8">
+                        <div class="text-5xl font-bold text-gradient mb-2">49€</div>
+                        <div class="text-gray-400">par mois</div>
+                    </div>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check" class="w-5 h-5 text-green-400"></i>
+                            <span class="text-gray-300">Emails illimités</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check" class="w-5 h-5 text-green-400"></i>
+                            <span class="text-gray-300">IA avancée de tri</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check" class="w-5 h-5 text-green-400"></i>
+                            <span class="text-gray-300">Réponses automatiques</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check" class="w-5 h-5 text-green-400"></i>
+                            <span class="text-gray-300">Intégrations avancées</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check" class="w-5 h-5 text-green-400"></i>
+                            <span class="text-gray-300">Support prioritaire</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check" class="w-5 h-5 text-green-400"></i>
+                            <span class="text-gray-300">Analytics détaillés</span>
+                        </li>
+                    </ul>
+                    
+                    <button onclick="openContactModal()" class="w-full bg-gradient-to-r from-accent-cyan to-accent-purple text-white py-3 rounded-xl font-semibold hover:scale-105 transition-transform glow-effect">
+                        Commencer l'essai gratuit
+                    </button>
+                </div>
+                
+                <!-- Plan Enterprise -->
+                <div class="pricing-card opacity-0 bg-white/5 backdrop-blur-sm rounded-3xl p-8 border border-white/10 hover:border-accent-cyan/50 transition-all duration-300">
+                    <div class="text-center mb-8">
+                        <div class="w-16 h-16 bg-gradient-to-r from-accent-cyan to-accent-purple rounded-full flex items-center justify-center mx-auto mb-4">
+                            <i data-lucide="building" class="w-8 h-8 text-white"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2">Enterprise</h3>
+                        <p class="text-gray-400">Pour les équipes</p>
+                    </div>
+                    
+                    <div class="text-center mb-8">
+                        <div class="text-5xl font-bold text-gradient mb-2">99€</div>
+                        <div class="text-gray-400">par mois</div>
+                    </div>
+                    
+                    <ul class="space-y-4 mb-8">
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check" class="w-5 h-5 text-green-400"></i>
+                            <span class="text-gray-300">Tout du plan Pro</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check" class="w-5 h-5 text-green-400"></i>
+                            <span class="text-gray-300">Gestion d'équipe</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check" class="w-5 h-5 text-green-400"></i>
+                            <span class="text-gray-300">API personnalisée</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check" class="w-5 h-5 text-green-400"></i>
+                            <span class="text-gray-300">Support dédié 24/7</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check" class="w-5 h-5 text-green-400"></i>
+                            <span class="text-gray-300">Formation personnalisée</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i data-lucide="check" class="w-5 h-5 text-green-400"></i>
+                            <span class="text-gray-300">SLA garanti</span>
+                        </li>
+                    </ul>
+                    
+                    <button onclick="openContactModal()" class="w-full bg-gradient-to-r from-accent-cyan to-accent-purple text-white py-3 rounded-xl font-semibold hover:scale-105 transition-transform">
+                        Nous contacter
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20 bg-white/5">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-6">
+                    Questions <span class="bg-gradient-to-r from-accent-cyan to-accent-blue bg-clip-text text-transparent">fréquentes</span>
+                </h2>
+                <p class="text-xl text-gray-300">Tout ce que vous devez savoir sur nos tarifs</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto space-y-6">
+                <div class="faq-item opacity-0 bg-gradient-to-br from-white/10 to-white/5 rounded-2xl p-6 border border-white/10 backdrop-blur-sm">
+                    <h3 class="text-xl font-bold mb-3 text-accent-cyan">Puis-je changer de plan à tout moment ?</h3>
+                    <p class="text-gray-300">
+                        Oui, vous pouvez upgrader ou downgrader votre plan à tout moment. Les changements prennent effet immédiatement et nous ajustons la facturation au prorata.
+                    </p>
+                </div>
+
+                <div class="faq-item opacity-0 bg-gradient-to-br from-white/10 to-white/5 rounded-2xl p-6 border border-white/10 backdrop-blur-sm">
+                    <h3 class="text-xl font-bold mb-3 text-accent-cyan">Que se passe-t-il après l'essai gratuit ?</h3>
+                    <p class="text-gray-300">
+                        Après 14 jours d'essai gratuit, vous pouvez choisir de continuer avec un plan payant ou arrêter le service. Aucun engagement, aucune carte de crédit requise pour l'essai.
+                    </p>
+                </div>
+
+                <div class="faq-item opacity-0 bg-gradient-to-br from-white/10 to-white/5 rounded-2xl p-6 border border-white/10 backdrop-blur-sm">
+                    <h3 class="text-xl font-bold mb-3 text-accent-cyan">Y a-t-il des frais cachés ?</h3>
+                    <p class="text-gray-300">
+                        Non, nos tarifs sont transparents. Le prix affiché est le prix final, sans frais cachés ni surprises. Vous payez uniquement ce qui est indiqué.
+                    </p>
+                </div>
+
+                <div class="faq-item opacity-0 bg-gradient-to-br from-white/10 to-white/5 rounded-2xl p-6 border border-white/10 backdrop-blur-sm">
+                    <h3 class="text-xl font-bold mb-3 text-accent-cyan">Proposez-vous des remises pour les équipes ?</h3>
+                    <p class="text-gray-300">
+                        Oui, nous offrons des remises dégressives pour les équipes de plus de 10 utilisateurs. Contactez-nous pour obtenir un devis personnalisé.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guarantee Section -->
+    <section class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="guarantee-content opacity-0 max-w-4xl mx-auto text-center bg-gradient-to-br from-white/10 to-white/5 rounded-3xl p-12 border border-white/10 backdrop-blur-sm">
+                <div class="w-20 h-20 bg-gradient-to-r from-green-500 to-emerald-500 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i data-lucide="shield-check" class="w-10 h-10 text-white"></i>
+                </div>
+                <h2 class="text-3xl font-bold mb-6">
+                    Garantie <span class="bg-gradient-to-r from-accent-cyan to-accent-blue bg-clip-text text-transparent">30 jours</span>
+                </h2>
+                <p class="text-xl text-gray-300 mb-8">
+                    Pas satisfait ? Nous vous remboursons intégralement dans les 30 jours, sans questions posées.
+                </p>
+                <div class="grid md:grid-cols-3 gap-6 text-center">
+                    <div>
+                        <div class="text-2xl font-bold text-accent-cyan mb-2">100%</div>
+                        <div class="text-gray-300">Remboursement</div>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-bold text-accent-cyan mb-2">30 jours</div>
+                        <div class="text-gray-300">Pour essayer</div>
+                    </div>
+                    <div>
+                        <div class="text-2xl font-bold text-accent-cyan mb-2">0€</div>
+                        <div class="text-gray-300">Frais cachés</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20">
+        <div class="container mx-auto px-6 text-center">
+            <div class="cta-content opacity-0 max-w-4xl mx-auto">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6">
+                    Prêt à <span class="bg-gradient-to-r from-accent-cyan to-accent-blue bg-clip-text text-transparent">commencer</span> ?
+                </h2>
+                <p class="text-xl text-gray-300 mb-8">
+                    Rejoignez plus de 10,000 professionnels qui ont déjà transformé leur productivité
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button onclick="openContactModal()" class="bg-gradient-to-r from-accent-cyan to-accent-blue px-8 py-4 rounded-lg font-semibold text-lg hover:shadow-xl transition-all">
+                        Commencer l'essai gratuit
+                    </button>
+                    <a href="index.html" class="border border-white/20 px-8 py-4 rounded-lg font-semibold text-lg hover:bg-white/10 transition-all">
+                        Retour à l'accueil
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark-blue py-12 border-t border-white/10">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="col-span-2">
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-8 h-8 bg-gradient-to-r from-accent-cyan to-accent-blue rounded-lg flex items-center justify-center">
+                            <i data-lucide="mail" class="w-5 h-5 text-white"></i>
+                        </div>
+                        <span class="text-xl font-bold">MailZen</span>
+                    </div>
+                    <p class="text-gray-400 mb-4">
+                        L'assistant intelligent qui révolutionne votre gestion d'emails.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Liens rapides</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="index.html" class="hover:text-white transition-colors">Accueil</a></li>
+                        <li><a href="comment-ca-marche.html" class="hover:text-white transition-colors">Comment ça marche</a></li>
+                        <li><a href="#" class="hover:text-white transition-colors">Tarifs</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">Contact</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li>support@mailzen.fr</li>
+                        <li>+33 1 23 45 67 89</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-white/10 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 MailZen. Tous droits réservés.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // GSAP Animations
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero animation
+        gsap.to('.hero-content', {
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            ease: 'power2.out'
+        });
+
+        // Pricing cards animation
+        gsap.utils.toArray('.pricing-card').forEach((card, index) => {
+            gsap.to(card, {
+                opacity: 1,
+                y: 0,
+                duration: 0.8,
+                delay: index * 0.2,
+                scrollTrigger: {
+                    trigger: card,
+                    start: 'top 80%',
+                    toggleActions: 'play none none reverse'
+                }
+            });
+        });
+
+        // FAQ items animation
+        gsap.utils.toArray('.faq-item').forEach((item, index) => {
+            gsap.to(item, {
+                opacity: 1,
+                y: 0,
+                duration: 0.6,
+                delay: index * 0.1,
+                scrollTrigger: {
+                    trigger: item,
+                    start: 'top 85%',
+                    toggleActions: 'play none none reverse'
+                }
+            });
+        });
+
+        // Guarantee and CTA animations
+        gsap.to('.guarantee-content', {
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            scrollTrigger: {
+                trigger: '.guarantee-content',
+                start: 'top 80%',
+                toggleActions: 'play none none reverse'
+            }
+        });
+
+        gsap.to('.cta-content', {
+            opacity: 1,
+            y: 0,
+            duration: 1,
+            scrollTrigger: {
+                trigger: '.cta-content',
+                start: 'top 80%',
+                toggleActions: 'play none none reverse'
+            }
+        });
+
+        // Smooth scroll function
+        function scrollToPlans() {
+            document.getElementById('plans').scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Contact modal function (placeholder)
+        function openContactModal() {
+            alert('Fonctionnalité de contact à implémenter - redirection vers la page principale');
+            window.location.href = 'index.html#contact';
+        }
+    </script>
+</body>
+</html>
